@@ -1,0 +1,135 @@
+"""Tests for week 2. Order in each group: shape -> values -> compare with loop.
+
+Run in week2:
+    ..\\week1\\.venv\\Scripts\\python.exe -m pytest -q
+Run one group only:
+    ..\\week1\\.venv\\Scripts\\python.exe -m pytest -q -k "softmax and not rows"
+"""
+
+import numpy as np
+import pytest
+
+from vec_funcs import softmax, softmax_loop, softmax_rows, softmax_rows_loop
+
+# Hand-checked reference values (from the session 1 note).
+SM_123 = np.array([0.09003057, 0.24472847, 0.66524096])           # softmax([1, 2, 3])
+SM_M505 = np.array([4.50940412e-05, 6.69254912e-03, 9.93262357e-01])  # softmax([-5, 0, 5])
+SM_2M1H = np.array([0.78559703, 0.03911257, 0.17529039])          # softmax([2, -1, 0.5])
+
+
+# ---------------------------------------------------------------------------
+# 1-D softmax
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("fn", [softmax, softmax_loop])
+class TestSoftmax1D:
+    def test_shape_is_1d(self, fn):
+        out = fn(np.array([1.0, 2.0, 3.0]))
+        assert out.shape == (3,)  # (k,), NOT (1, k)
+
+    def test_hand_example(self, fn):
+        assert np.allclose(fn(np.array([1.0, 2.0, 3.0])), SM_123)
+        assert np.allclose(fn(np.array([2.0, -1.0, 0.5])), SM_2M1H)
+
+    def test_sums_to_one(self, fn):
+        out = fn(np.array([0.3, -2.0, 4.0, 1.5]))
+        assert np.isclose(out.sum(), 1.0)
+
+    def test_int_input_gives_float(self, fn):
+        out = fn(np.array([1, 2, 3]))
+        assert out.dtype == np.float64
+        assert np.allclose(out, SM_123)
+
+    def test_equal_logits_equal_probs(self, fn):
+        assert np.allclose(fn(np.zeros(4)), np.full(4, 0.25))
+
+    def test_ln2_difference(self, fn):
+        out = fn(np.array([5.0, 5.0 + np.log(2.0)]))
+        assert np.allclose(out, [1 / 3, 2 / 3])
+
+    def test_large_logits_no_overflow(self, fn):
+        out = fn(np.array([1000.0, 1001.0, 1002.0]))
+        assert np.isfinite(out).all()
+        assert np.allclose(out, SM_123)
+
+    def test_very_negative_logits(self, fn):
+        out = fn(np.array([-1000.0, -1001.0, -1002.0]))
+        assert np.isfinite(out).all()
+        assert np.allclose(out, SM_123[::-1])
+
+    def test_underflow_to_exact_zero(self, fn):
+        out = fn(np.array([0.0, -1000.0]))
+        assert np.isfinite(out).all()
+        assert np.allclose(out, [1.0, 0.0])
+
+    def test_shift_invariance(self, fn):
+        z = np.array([0.7, -1.2, 2.5])
+        assert np.allclose(fn(z), fn(z + 37.0))
+
+    def test_input_not_modified(self, fn):
+        z = np.array([1.0, 2.0, 3.0])
+        z_copy = z.copy()
+        fn(z)
+        assert np.array_equal(z, z_copy)
+
+
+def test_softmax_matches_loop_random():
+    rng = np.random.default_rng(0)
+    for _ in range(20):
+        z = rng.normal(scale=10.0, size=7)
+        assert np.allclose(softmax(z), softmax_loop(z))
+
+
+# ---------------------------------------------------------------------------
+# Row-wise softmax
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("fn", [softmax_rows, softmax_rows_loop])
+class TestSoftmaxRows:
+    def test_shape(self, fn):
+        out = fn(np.zeros((4, 3)))
+        assert out.shape == (4, 3)
+
+    def test_each_row_sums_to_one(self, fn):
+        x = np.array([[0.3, -2.0, 4.0], [10.0, 0.0, -10.0]])
+        out = fn(x)
+        assert np.allclose(out.sum(axis=1), np.ones(2))
+
+    def test_square_rows_on_different_scales(self, fn):
+        # Square on purpose: a missing keepdims will NOT raise an error here.
+        # Row 1 is huge: a global max would underflow rows 0 and 2.
+        x = np.array([
+            [1.0, 2.0, 3.0],
+            [1000.0, 1001.0, 1002.0],
+            [-5.0, 0.0, 5.0],
+        ])
+        out = fn(x)
+        assert np.isfinite(out).all()
+        assert np.allclose(out[0], SM_123)
+        assert np.allclose(out[1], SM_123)
+        assert np.allclose(out[2], SM_M505)
+
+    def test_rows_are_independent(self, fn):
+        # Adding a different constant to each row changes nothing.
+        x = np.array([[0.5, 1.5, -1.0], [2.0, 2.0, 3.0]])
+        shifts = np.array([[100.0], [-50.0]])  # (2, 1)
+        assert np.allclose(fn(x), fn(x + shifts))
+
+    def test_single_row_matches_1d(self, fn):
+        x = np.array([[2.0, -1.0, 0.5]])  # (1, 3)
+        out = fn(x)
+        assert out.shape == (1, 3)
+        assert np.allclose(out[0], SM_2M1H)
+
+    def test_input_not_modified(self, fn):
+        x = np.array([[1.0, 2.0, 3.0], [4.0, 0.0, -4.0]])
+        x_copy = x.copy()
+        fn(x)
+        assert np.array_equal(x, x_copy)
+
+
+def test_rows_match_loop_random():
+    rng = np.random.default_rng(1)
+    for shape in [(5, 4), (4, 4), (1, 6), (8, 2)]:
+        x = rng.normal(scale=20.0, size=shape)
+        assert np.allclose(softmax_rows(x), softmax_rows_loop(x))
