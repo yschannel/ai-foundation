@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | 11-28 | 热身复习 + `exp`、softmax 概念、数值稳定性、手算，2 轮共 10 题 | 2 h | ✓ `2026-11-28-softmax-concept.md` |
 | 2 | 11-30 | 一维 softmax 和按行 softmax，配循环版和测试 | 1.5 h | ✓ `vec_funcs.py`（4 个 softmax 函数）、`test_vec_funcs.py` 36 个测试全过、`2026-11-30-softmax-impl.md` |
-| 3 | 12-01 | 交叉熵：独热标签、`log`、按 batch 求平均 | – | – |
+| 3 | 12-01 | 交叉熵：独热标签、`log`、按 batch 求平均 | 1 h 40 min | ✓ `cross_entropy`、`cross_entropy_loop`，新增 17 个测试，全部 53 个测试通过，`2026-12-01-cross-entropy.md` |
 | 4 | 12-02 | 距离矩阵：广播版和展开公式版 | – | – |
 | 5 | 12-03 | 用 `time` 比较速度 + 口述自检，第 2 周收尾 | – | – |
 | – | 12-04 | 开始第 3 周：梯度与向量化求导 | – | – |

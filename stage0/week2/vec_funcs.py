@@ -56,14 +56,14 @@ def softmax_loop(z):
         np.ndarray, shape (k,), dtype float64.
     """
     # TODO
-    max = z[0]
+    z_max = z[0]
     for v in z:
-        if v > max:
-            max = v
+        if v > z_max:
+            z_max = v
 
     c = []
     for v in z:
-        c.append(v - max)
+        c.append(v - z_max)
 
     total = 0.0
     for v in c:
@@ -120,3 +120,75 @@ def softmax_rows_loop(x):
         rows.append(softmax(row))
 
     return np.array(rows)
+
+# ---------------------------------------------------------------------------
+# Session 3: cross-entropy
+# ---------------------------------------------------------------------------
+
+EPS = 1e-12  # smallest probability allowed inside log; use it in BOTH versions
+
+
+def cross_entropy_loop(p, y):
+    """Loop version of cross-entropy (write this one FIRST).
+
+    Different route from the vectorized version: for each row, find the
+    position where y is 1, and take the log of that single probability only.
+    Use plain Python loops and math.log (not np.log, not y * ...).
+
+    Args:
+        p: np.ndarray, shape (n, k). Row i = predicted probabilities of sample i.
+        y: np.ndarray, shape (n, k). One-hot labels: exactly one 1 per row.
+
+    Returns:
+        float. Average loss over the batch (mean over n, not sum).
+
+    Requirements:
+        - Must return a finite number even if some entries of p are exactly 0.
+        - Do not modify the inputs.
+    """
+    # TODO: shapes first
+    total = 0.0
+    count = 0
+    for p_row, y_row in zip(p, y):
+        for prob, lable in zip(p_row, y_row):
+            if lable == 1:
+                safe_prob = max(prob, EPS)
+                total -= math.log(safe_prob)
+                break
+
+    return total / len(p)
+
+
+
+    
+
+
+def cross_entropy(p, y):
+    """Cross-entropy loss with one-hot labels (vectorized).
+
+    Args:
+        p: np.ndarray, shape (n, k). Row i = predicted probabilities of sample i.
+        y: np.ndarray, shape (n, k). One-hot labels: exactly one 1 per row.
+
+    Returns:
+        float (0-d). Average loss over the batch (mean over n, not sum).
+
+    Requirements:
+        - Must return a finite number even if some entries of p are exactly 0,
+          including entries where y is 0 (think: what is 0 * log(0)?).
+        - Do not modify the inputs.
+        - No Python loops.
+    """
+    # TODO: shapes first, e.g.
+    #   p, y         (n, k)
+    #   safe_p       (n, k)
+    #   safe_log     (n, k)
+    #   weighted     (n, k)
+    #   per_sample   (n,)
+    #   out          ()
+    safe_p = np.clip(p, EPS, 1)
+    safe_log = np.log(safe_p)
+    weighted = -safe_log * y
+    per_sample = weighted.sum(axis=1)
+    return per_sample.mean()
+
