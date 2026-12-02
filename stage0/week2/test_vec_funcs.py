@@ -12,6 +12,8 @@ import pytest
 from vec_funcs import (
     cross_entropy,
     cross_entropy_loop,
+    dist_matrix,
+    dist_matrix_loop,
     softmax,
     softmax_loop,
     softmax_rows,
@@ -215,3 +217,59 @@ def test_cross_entropy_matches_loop_random():
         p = np.exp(logits) / np.exp(logits).sum(axis=1, keepdims=True)
         y = np.eye(k)[rng.integers(0, k, size=n)]
         assert np.allclose(cross_entropy(p, y), cross_entropy_loop(p, y))
+
+
+# ---------------------------------------------------------------------------
+# Distance matrix
+# ---------------------------------------------------------------------------
+
+# Hand-checked: points (0, 0), (3, 4), (1, 1) (session 4 note).
+X_HAND = np.array([[0.0, 0.0], [3.0, 4.0], [1.0, 1.0]])
+D_HAND = np.array([
+    [0.0,          5.0,           np.sqrt(2.0)],
+    [5.0,          0.0,           np.sqrt(13.0)],
+    [np.sqrt(2.0), np.sqrt(13.0), 0.0],
+])
+
+
+@pytest.mark.parametrize("fn", [dist_matrix, dist_matrix_loop])
+class TestDistMatrix:
+    def test_shape(self, fn):
+        out = fn(np.zeros((4, 3)))
+        assert out.shape == (4, 4)  # (n, n), NOT (n, n, d) or (n, d)
+
+    def test_hand_example(self, fn):
+        assert np.allclose(fn(X_HAND), D_HAND)
+
+    def test_diagonal_zero_and_symmetric(self, fn):
+        X = np.random.default_rng(3).normal(size=(6, 4))
+        D = fn(X)
+        assert np.allclose(np.diag(D), 0.0)
+        assert np.allclose(D, D.T)
+
+    def test_non_negative(self, fn):
+        X = np.random.default_rng(4).normal(size=(6, 4))
+        assert np.all(fn(X) >= 0)
+
+    def test_single_point(self, fn):
+        out = fn(np.array([[1.0, 2.0, 3.0]]))
+        assert out.shape == (1, 1)
+        assert np.allclose(out, 0.0)
+
+    def test_1d_points(self, fn):
+        # d = 1: distance is just |a - b|
+        X = np.array([[1.0], [4.0], [-2.0]])
+        expected = np.abs(X - X.T)
+        assert np.allclose(fn(X), expected)
+
+    def test_does_not_modify_input(self, fn):
+        X = X_HAND.copy()
+        fn(X)
+        assert np.array_equal(X, X_HAND)
+
+
+def test_dist_matrix_matches_loop_random():
+    rng = np.random.default_rng(5)
+    for n, d in [(5, 2), (7, 3), (1, 4), (10, 1)]:
+        X = rng.normal(scale=3.0, size=(n, d))
+        assert np.allclose(dist_matrix(X), dist_matrix_loop(X))

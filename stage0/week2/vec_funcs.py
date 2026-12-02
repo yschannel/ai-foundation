@@ -148,7 +148,6 @@ def cross_entropy_loop(p, y):
     """
     # TODO: shapes first
     total = 0.0
-    count = 0
     for p_row, y_row in zip(p, y):
         for prob, lable in zip(p_row, y_row):
             if lable == 1:
@@ -192,3 +191,67 @@ def cross_entropy(p, y):
     per_sample = weighted.sum(axis=1)
     return per_sample.mean()
 
+
+
+# ---------------------------------------------------------------------------
+# Session 4: distance matrix
+# ---------------------------------------------------------------------------
+
+def dist_matrix_loop(X):
+    """Loop version of the Euclidean distance matrix (write this one FIRST).
+
+    D[i, j] = sqrt( sum over k of (X[i, k] - X[j, k]) ** 2 )
+
+    Use plain Python loops and math.sqrt (not np.sqrt, not np.sum, not @).
+    Tip: create the output with np.zeros((n, n)) and fill it in.
+
+    Args:
+        X: np.ndarray, shape (n, d). Row i = point i.
+
+    Returns:
+        np.ndarray, shape (n, n), dtype float64.
+    """
+    # TODO
+    n, d = X.shape
+    result = np.zeros((n,n))
+    for i in range(n):
+        for j in range(n):
+            sq_sum = 0.0
+            for k in range(d):
+                sq_sum += (X[i, k] - X[j, k]) ** 2
+            result[i, j] = math.sqrt(sq_sum)
+    return result
+    
+
+
+def dist_matrix(X):
+    """Euclidean distance matrix, broadcast version (formula A, vectorized).
+
+    Args:
+        X: np.ndarray, shape (n, d). Row i = point i.
+
+    Returns:
+        np.ndarray, shape (n, n), dtype float64.
+        D[i, j] = distance between point i and point j.
+        Diagonal is 0, and D is symmetric.
+
+    Requirements:
+        - Build the "difference table" with None + broadcasting.
+        - Element-wise math is np.xxx(a), not a.xxx().
+        - No Python loops.
+    """
+    # TODO: shapes first
+    #   X            (n, d)
+    #   A            (n, 1, d)
+    #   B            (1, n, d)
+    #   diff         (n, n, d)
+    #   sq           (n, n, d)
+    #   sq_dist      (n, n)
+    #   out          (n, n)
+    A = X[:, None, :]
+    B = X[None, :, :]
+    diff = A - B
+    sq = diff ** 2
+    sq_dist = sq.sum(axis=2)
+    out = np.sqrt(sq_dist)
+    return out
