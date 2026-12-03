@@ -21,8 +21,8 @@ Full plan (Chinese): [`path.md`](path.md) · Stage 0 detailed route: [`stage0/�
 | Week | Topic | Dates | Status |
 | --- | --- | --- | --- |
 | [1](stage0/week1/) | NumPy basics: shape, indexing, `axis` / `keepdims`, broadcasting | 11-13 – 11-28 | ✅ |
-| [2](stage0/week2/) | Vectorized programming: softmax, cross-entropy, distance matrix | 11-28 – | 🟡 |
-| 3 | Gradients and vectorized derivatives, numerical gradient check | | ⚪ |
+| [2](stage0/week2/) | Vectorized programming: softmax, cross-entropy, distance matrix, loop vs vectorized timing | 11-28 – 12-03 | ✅ |
+| [3](stage0/week3/) | Gradients and vectorized derivatives, numerical gradient check | from 12-05 (planned) | ⚪ next |
 | 4 | Probability and maximum likelihood | | ⚪ |
 | 5 | Linear & logistic regression from scratch | | ⚪ |
 | 6 | Review and buffer | | ⚪ |
@@ -38,7 +38,8 @@ ai-foundation/
   stage0/
     AGENTS.md        collaboration rules for AI coding assistants
     week1/           notes, small_funcs.py + tests
-    week2/
+    week2/           notes, vec_funcs.py + tests, bench.py
+    week3/           schedule ready; derivations/ for hand-written work
     ...
 ```
 
