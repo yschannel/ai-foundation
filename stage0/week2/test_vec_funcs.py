@@ -13,6 +13,7 @@ from vec_funcs import (
     cross_entropy,
     cross_entropy_loop,
     dist_matrix,
+    dist_matrix_expanded,
     dist_matrix_loop,
     softmax,
     softmax_loop,
@@ -232,7 +233,7 @@ D_HAND = np.array([
 ])
 
 
-@pytest.mark.parametrize("fn", [dist_matrix, dist_matrix_loop])
+@pytest.mark.parametrize("fn", [dist_matrix, dist_matrix_loop, dist_matrix_expanded])
 class TestDistMatrix:
     def test_shape(self, fn):
         out = fn(np.zeros((4, 3)))
@@ -273,3 +274,33 @@ def test_dist_matrix_matches_loop_random():
     for n, d in [(5, 2), (7, 3), (1, 4), (10, 1)]:
         X = rng.normal(scale=3.0, size=(n, d))
         assert np.allclose(dist_matrix(X), dist_matrix_loop(X))
+
+
+# ---------------------------------------------------------------------------
+# Session 4b: formula B (expanded form)
+# ---------------------------------------------------------------------------
+
+def test_expanded_matches_broadcast_random():
+    rng = np.random.default_rng(6)
+    for n, d in [(5, 2), (7, 3), (1, 4), (10, 1), (50, 8)]:
+        X = rng.normal(scale=3.0, size=(n, d))
+        # atol=1e-6: formula B is NOT exact near 0. On the diagonal the three
+        # terms cancel to ~1e-15 instead of 0, and sqrt(1e-15) ~ 3e-8 > the
+        # default atol (1e-8). See the 12-03 note.
+        assert np.allclose(dist_matrix_expanded(X), dist_matrix(X), atol=1e-6)
+
+
+def test_expanded_no_nan_from_rounding():
+    # Large coordinates + duplicate points: ||a||^2 + ||b||^2 - 2a.b
+    # can round to a tiny negative number. sqrt of that is nan.
+    rng = np.random.default_rng(7)
+    base = rng.normal(loc=1e4, scale=1.0, size=(20, 5))
+    X = np.vstack([base, base])          # every point appears twice
+    D = dist_matrix_expanded(X)
+    assert not np.any(np.isnan(D))
+    assert np.all(D >= 0)
+    # Coordinates ~1e4 -> squared norms ~5e8, so float64 rounding in the
+    # squares is ~1e-7, and sqrt turns that into ~5e-4 for duplicate points.
+    # This is the accuracy price of formula B; 1e-2 is a realistic bound.
+    assert np.allclose(D, dist_matrix(X), atol=1e-2)
+

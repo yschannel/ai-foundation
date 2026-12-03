@@ -255,3 +255,41 @@ def dist_matrix(X):
     sq_dist = sq.sum(axis=2)
     out = np.sqrt(sq_dist)
     return out
+
+
+def dist_matrix_expanded(X):
+    """Euclidean distance matrix, expanded-formula version (formula B).
+
+    Uses ||a - b||^2 = ||a||^2 + ||b||^2 - 2 a.b
+    so no (n, n, d) difference table is ever built.
+
+    Args:
+        X: np.ndarray, shape (n, d). Row i = point i.
+
+    Returns:
+        np.ndarray, shape (n, n), dtype float64. Same result as dist_matrix.
+
+    Requirements:
+        - All dot products x_i . x_j at once with ONE matrix product.
+        - Squared norms ||x_i||^2 WITHOUT @ (per-row operation).
+        - Decide (n, 1) vs (1, n) for the two norm terms.
+        - Rounding can make tiny negatives (e.g. -1e-15): fix them BEFORE sqrt,
+          otherwise np.sqrt gives nan.
+        - No Python loops.
+    """
+    # TODO: shapes first
+    #   X            (n, d)
+    #   gram         (n, n)        all dot products
+    #   sq_norm      (n,)        ||x_i||^2
+    #   row_term     (n, 1)
+    #   col_term     (1, n)
+    #   sq_dist      (n, n)
+    #   out          (n, n)
+    gram = X @ X.T
+    sq_norm = (X * X).sum(axis=1)
+    row_term = sq_norm[:, None]
+    col_term = sq_norm[None, :]
+    sq_dist = row_term + col_term - 2 * gram
+    out = np.sqrt(np.maximum(sq_dist, 0))
+    np.fill_diagonal(out, 0)
+    return out
