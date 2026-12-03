@@ -1,7 +1,7 @@
 # Timing + Oral Self-Check (Week 2 Wrap-up)
 
 - Date: 2026-12-03
-- Time spent: TBD
+- Time spent: 1 h
 - Stage: Stage 0 / Week 2 / Session 5: `bench.py` (loop vs vectorized timing), memory estimate, oral self-check
 - Result: self-check 3/3 after hints; `best_time` right on the first try; predictions 1/3 right (B faster ✓; speedup and memory ✗). **Week 2 done.**
 - Key lesson: the speedup depends on **how many times the Python loop runs**, not on "loop vs no loop".

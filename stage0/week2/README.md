@@ -15,7 +15,7 @@
 | 3 | 12-01 | 交叉熵：独热标签、`log`、按 batch 求平均 | 1 h 40 min | ✓ `cross_entropy`、`cross_entropy_loop`，新增 17 个测试，全部 53 个测试通过，`2026-12-01-cross-entropy.md` |
 | 4a | 12-02 | 距离矩阵：matmul 阅读、手算、广播版（写法 A）和循环版 | 1.5 h | ✓ `dist_matrix`、`dist_matrix_loop`，新增 15 个测试全部通过，`2026-12-02-distance-matrix.md` |
 | 4b | 12-03 | 距离矩阵：展开公式版（写法 B） | 30 min | ✓ `dist_matrix_expanded`，新增 2 个测试（精度容差），全部 77 个测试通过，`2026-12-03-distance-matrix-b.md` |
-| 5 | 12-03 | 用 `time` 比较速度 + 口述自检，第 2 周收尾 | TBD | ✓ `bench.py`（循环版 / 写法 A / 写法 B / softmax 计时 + 内存估算）、口述自检 3 题、`2026-12-03-timing-self-check.md`。**第 2 周完成** |
+| 5 | 12-03 | 用 `time` 比较速度 + 口述自检，第 2 周收尾 | 1 h | ✓ `bench.py`（循环版 / 写法 A / 写法 B / softmax 计时 + 内存估算）、口述自检 3 题、`2026-12-03-timing-self-check.md`。**第 2 周完成** |
 | – | 12-05 | 开始第 3 周：梯度与向量化求导 | – | – |
 
 ## 文件
