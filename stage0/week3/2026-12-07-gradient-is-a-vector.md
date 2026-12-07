@@ -1,8 +1,8 @@
 # Gradient Is a Vector + The Training Loop Big Picture
 
 - Date: 2026-12-07
-- Time spent: ~1 h
-- Stage: Stage 0 / Week 3 / Session 1: warm-up, Parr & Howard (up to the Jacobian), gradients of `a·w` and `w·w`, how gradients are used in training
+- Time spent: ~2 h (1 h session + ~1 h 3Blue1Brown videos)
+- Stage: Stage 0 / Week 3 / Session 1: warm-up, Parr & Howard (up to the Jacobian), gradients of `a·w` and `w·w`, how gradients are used in training; 3Blue1Brown Deep Learning Part 1 + Part 2
 - Result: warm-up 2/3 fully right (Q1 conclusion right, "why" missing); Q0 Jacobian right with imprecise wording; Q1/Q2 gradients written wrong at first (see §3); Q3 explained by Claude, to be re-explained in my own words at Session 5.
 - Key lesson: in training, **data X, y are constants and w is the variable**, so the loss is a function `L(w): R^d -> R`, and its gradient has one entry per parameter.
 
@@ -78,6 +78,26 @@ data (X, y) -> model f(X; w) -> prediction y_hat -> loss L (one number)
 | 3 | steps 4 and 6: derive and check gradients |
 | 4 | step 3: where the loss comes from (MLE) |
 | 5-6 | step 5: the whole loop from scratch (linear + logistic regression) |
+
+## 5. 3Blue1Brown Deep Learning, Part 1 (network structure) + Part 2 (gradient descent)
+
+- **Why the negative gradient?** The gradient points to the steepest *increase* of the cost, so its negative is the steepest *decrease* — but only near the current point, so take a small step (lr) and recompute. We end up in a **local** minimum. ✓
+- **His cost** = for one image, subtract the 10 outputs from the target, square, sum; then **average over all training images**. This is the **squared-error (MSE) idea**, not cross-entropy (cross-entropy = `-log` of the correct class's probability; no subtraction, no square). I answered "like cross-entropy" and forgot what MSE meant — MSE = **Mean Squared Error**, `(1/n) * sum((y_hat - y)^2)`.
+- **Cost = loss**: same thing, different name.
+
+**Why ReLU beats sigmoid (a gradient story)**
+- `σ'(t) = σ(t)(1 - σ(t))` has max **0.25** (at t = 0) and goes to 0 far from 0 (saturation).
+- Backprop multiplies one such factor per layer: 10 sigmoid layers -> at most `0.25^10 ≈ 1e-6`. Early layers barely move: **vanishing gradient**.
+- ReLU's derivative is **1** for positive inputs, so the gradient passes through unchanged; `max` is also cheaper than `exp`.
+- Downside: derivative 0 for negative inputs -> a neuron stuck there gets no gradient ("dead ReLU"). Fixes: Leaky ReLU, GELU (used in Transformers).
+- To check tomorrow: after re-deriving `σ'(t)`, confirm its maximum is 0.25.
+
+**Structured vs. random-label data (end of Part 2)**
+- "Random" = **labels shuffled**, same images. Networks can still reach high training accuracy by memorizing, but learn much **slower**.
+- Gradient view: with real structure (every "7" has a bar and a slash), per-sample gradients **point roughly the same way**, so one step lowers many samples' loss. With random labels the gradients point in different directions and cancel, so samples must be memorized one by one.
+- The "like human learning" analogy (understanding vs. rote memorization) is fine as an analogy; the mechanism is **gradient alignment**.
+
+Later: Part 3 backprop (intuition) after Session 3 (12-09); Part 3 calculus at the Week 3 wrap-up; GPT / attention videos next semester.
 
 ## Next
 
