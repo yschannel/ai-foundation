@@ -39,14 +39,14 @@ In training, **X and y are constants; w1, ..., wd are separate unknowns**. `L(w1
 
 Shape matching `(d,)` is a good *check*; the *reason* for the transpose is step 4-5.
 
-![Forward and backward pass with shapes](figures/mse-forward-backward.svg)
+![Forward and backward pass with shapes](figures/mse-forward-backward.png)
 
 ## 3. Meaning: error × feature
 
 `∂L/∂w_j = (2/n) * Σ_i r_i * X_ij`: for each sample, multiply its error by its value of feature j, then add up.
 If the samples with large feature j are over-predicted (`r > 0`), the sum is positive, so `w <- w - lr * grad` lowers `w_j`. Samples with zero error contribute nothing.
 
-![Gradient entry j = column j of X dotted with r (example 2)](figures/xt-r-column-dot.svg)
+![Gradient entry j = column j of X dotted with r (example 2)](figures/xt-r-column-dot.png)
 
 ## 4. Worked examples
 
