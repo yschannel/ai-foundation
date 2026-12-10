@@ -22,9 +22,9 @@ Full plan (Chinese): [`path.md`](path.md) · Stage 0 detailed route: [`stage0/�
 | --- | --- | --- | --- |
 | [1](stage0/week1/) | NumPy basics: shape, indexing, `axis` / `keepdims`, broadcasting | 11-13 – 11-28 | ✅ |
 | [2](stage0/week2/) | Vectorized programming: softmax, cross-entropy, distance matrix, loop vs vectorized timing | 11-28 – 12-03 | ✅ |
-| [3](stage0/week3/) | Gradients and vectorized derivatives, numerical gradient check | from 12-05 (planned) | ⚪ next |
-| 4 | Probability and maximum likelihood | | ⚪ |
-| 5 | Linear & logistic regression from scratch | | ⚪ |
+| [3](stage0/week3/) | Gradients and vectorized derivatives: MSE and logistic regression gradients by hand, `numerical_grad`, gradient check with relative error | 12-07 – 12-10 | ✅ |
+| [4](stage0/week4/) | Probability and maximum likelihood: Bernoulli and Gaussian MLE, why minimizing cross-entropy = maximum likelihood | 12-12 – 12-16 (planned) | ⚪ next |
+| 5 | Linear & logistic regression from scratch | 12-17 – 12-21 (planned) | ⚪ |
 | 6 | Review and buffer | | ⚪ |
 
 Each week folder has a `README.md` with the schedule (including time spent per session), plus dated study notes `YYYY-MM-DD-<topic>.md`, code and tests.
@@ -39,7 +39,9 @@ ai-foundation/
     AGENTS.md        collaboration rules for AI coding assistants
     week1/           notes, small_funcs.py + tests
     week2/           notes, vec_funcs.py + tests, bench.py
-    week3/           schedule ready; derivations/ for hand-written work
+    week3/           notes, grads.py (losses, analytic grads, numerical_grad, rel_error) + tests,
+                     derivations/ (hand-written), figures/
+    week4/           schedule ready; derivations/ for hand-written MLE work
     ...
 ```
 
@@ -57,7 +59,7 @@ Notes are written in English on purpose, to build the habit.
 
 ## Setup
 
-Python 3.12, managed with [uv](https://docs.astral.sh/uv/). Dependencies: `numpy`, `pytest` (later `matplotlib`).
+Python 3.12, managed with [uv](https://docs.astral.sh/uv/). Dependencies: `numpy`, `pytest`, `matplotlib` (for the figures in the notes).
 
 ```powershell
 cd stage0/week1
