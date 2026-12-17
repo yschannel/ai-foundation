@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 
-from mle import bernoulli_log_likelihood, bernoulli_mle, grid_search_argmax
+from mle import (bernoulli_log_likelihood, bernoulli_mle, grid_search_argmax,
+                 gaussian_log_likelihood, gaussian_mle)
 
 
 def coin(k, n):
@@ -56,3 +57,60 @@ def test_log_survives_where_product_underflows():
     ll = bernoulli_log_likelihood(0.5, x)
     assert np.isfinite(ll)
     assert np.isclose(ll, 10000 * np.log(0.5))
+
+
+# ---------------------------------------------------------------------------
+# Session 3: Gaussian MLE
+# ---------------------------------------------------------------------------
+
+def gaussian_pdf(x, mu, var):
+    return np.exp(-(x - mu) ** 2 / (2 * var)) / np.sqrt(2 * np.pi * var)
+
+
+def test_gaussian_ll_matches_sum_of_log_pdf():
+    x = np.array([2.1, 3.4, 2.8, 4.0, 3.1, 2.5, 3.7, 2.9])
+    expected = np.log(gaussian_pdf(x, 3.0, 0.5)).sum()
+    assert np.isclose(gaussian_log_likelihood(3.0, 0.5, x), expected)
+
+
+def test_gaussian_ll_vectorized_over_mu():
+    x = np.array([2.1, 3.4, 2.8, 4.0, 3.1, 2.5, 3.7, 2.9])
+    mus = np.linspace(1.0, 5.0, 9)
+    ll = gaussian_log_likelihood(mus, 0.5, x)
+    assert ll.shape == mus.shape
+    expected = np.array([np.log(gaussian_pdf(x, m, 0.5)).sum() for m in mus])
+    assert np.allclose(ll, expected)
+
+
+def test_gaussian_mle_matches_numpy_ddof0():
+    rng = np.random.default_rng(1)
+    x = rng.normal(loc=172.0, scale=6.0, size=500)
+    mu_hat, var_hat = gaussian_mle(x)
+    assert np.isclose(mu_hat, np.mean(x))
+    assert np.isclose(var_hat, np.var(x, ddof=0))
+    assert not np.isclose(var_hat, np.var(x, ddof=1))
+
+
+def test_grid_search_over_mu_finds_sample_mean():
+    rng = np.random.default_rng(2)
+    x = rng.normal(loc=3.0, scale=1.0, size=200)
+    grid = np.linspace(2.0, 4.0, 2001)
+    mu_grid = grid_search_argmax(gaussian_log_likelihood(grid, 1.0, x), grid)
+    assert abs(mu_grid - gaussian_mle(x)[0]) <= 0.001 + 1e-12
+
+
+def test_mle_beats_nearby_parameters():
+    rng = np.random.default_rng(3)
+    x = rng.normal(loc=-1.0, scale=2.0, size=300)
+    mu_hat, var_hat = gaussian_mle(x)
+    best = gaussian_log_likelihood(mu_hat, var_hat, x)
+    for dmu, dvar in [(0.1, 0), (-0.1, 0), (0, 0.2), (0, -0.2), (0.1, 0.2)]:
+        assert gaussian_log_likelihood(mu_hat + dmu, var_hat + dvar, x) < best
+
+
+def test_mle_variance_is_biased_low_by_n_minus_1_over_n():
+    rng = np.random.default_rng(4)
+    n, trials, true_var = 5, 20000, 4.0
+    samples = rng.normal(0.0, np.sqrt(true_var), size=(trials, n))
+    var_hats = np.array([gaussian_mle(row)[1] for row in samples])
+    assert np.isclose(var_hats.mean(), (n - 1) / n * true_var, rtol=0.03)

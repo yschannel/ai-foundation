@@ -23,8 +23,8 @@ Full plan (Chinese): [`path.md`](path.md) · Stage 0 detailed route: [`stage0/�
 | [1](stage0/week1/) | NumPy basics: shape, indexing, `axis` / `keepdims`, broadcasting | 11-13 – 11-28 | ✅ |
 | [2](stage0/week2/) | Vectorized programming: softmax, cross-entropy, distance matrix, loop vs vectorized timing | 11-28 – 12-03 | ✅ |
 | [3](stage0/week3/) | Gradients and vectorized derivatives: MSE and logistic regression gradients by hand, `numerical_grad`, gradient check with relative error | 12-07 – 12-10 | ✅ |
-| [4](stage0/week4/) | Probability and maximum likelihood: Bernoulli and Gaussian MLE, why minimizing cross-entropy = maximum likelihood | 12-12 – 12-16 (planned) | ⚪ next |
-| 5 | Linear & logistic regression from scratch | 12-17 – 12-21 (planned) | ⚪ |
+| [4](stage0/week4/) | Probability and maximum likelihood: Bernoulli and Gaussian MLE, why minimizing cross-entropy = maximum likelihood | 12-12 – 12-19 (planned) | 🟡 in progress (3/5) |
+| 5 | Linear & logistic regression from scratch | 12-20 – 12-24 (planned) | ⚪ |
 | 6 | Review and buffer | | ⚪ |
 
 Each week folder has a `README.md` with the schedule (including time spent per session), plus dated study notes `YYYY-MM-DD-<topic>.md`, code and tests.
