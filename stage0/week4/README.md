@@ -22,7 +22,7 @@
 | 2 | 12-15 | 伯努利 MLE：抛 10 次硬币 7 次正面，写出似然 → 对数似然 → 求导 → p̂ = 0.7；为什么取对数；代码：画对数似然曲线、网格搜索验证最大值点 | 45 min | ✓ `2026-12-15-bernoulli-mle.md`、`mle.py`（11 passed）、`figures/bernoulli-log-likelihood.png`；另含 k = 0 时的 nan 与 convex/concave 术语 |
 | 3 | 12-17 | 高斯 MLE：均值和方差的 MLE（向量化写法）；代码：和 `np.mean`、`np.var` 对照，想清楚 `ddof=0` 与 `ddof=1` 的区别 | 1 h 20 min | ✓ `2026-12-17-gaussian-mle.md`、`mle.py`（17 passed）、`figures/gaussian-mle.png`、`derivations/2026-12-17-gaussian-mle.jpg`；另含概率密度、高斯公式的来历、2σ² 中 2 的作用、广播形状 bug |
 | 4 | 12-19 | 逻辑回归的负对数似然 = 交叉熵；顺带说明：线性回归 + 高斯噪声的 MLE = MSE。代码：确认上周的 `logistic_loss` 就是平均负对数似然 | 1 h | ✓ `2026-12-19-cross-entropy-is-nll.md`、`mle.py` 的 `logistic_nll`（21 passed）；另含 MSE/MLE 名称、P(y｜x; w) 记号、shape 规则 |
-| 5 | 12-19 | 口述自检 + MLE 与“带先验的贝叶斯估计”的区别（回顾抛硬币那一题），第 4 周收尾 | – | – |
+| 5 | 12-19 | 口述自检 + MLE 与“带先验的贝叶斯估计”的区别（回顾抛硬币那一题），第 4 周收尾 | 20 min | ✓ `2026-12-19-week4-self-check.md`；另补伯努利随机变量的概念、正则化 = 先验的预告 |
 | – | 12-20 | 开始第 5 周：从零实现线性回归与逻辑回归 | – | – |
 
 ## 文件
