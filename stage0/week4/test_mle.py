@@ -114,3 +114,48 @@ def test_mle_variance_is_biased_low_by_n_minus_1_over_n():
     samples = rng.normal(0.0, np.sqrt(true_var), size=(trials, n))
     var_hats = np.array([gaussian_mle(row)[1] for row in samples])
     assert np.isclose(var_hats.mean(), (n - 1) / n * true_var, rtol=0.03)
+
+
+# ---------------------------------------------------------------------------
+# Session 4: cross-entropy = negative log-likelihood
+# ---------------------------------------------------------------------------
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "week3"))
+from grads import logistic_loss  # noqa: E402
+from mle import logistic_nll, sigmoid  # noqa: E402
+
+
+def make_logistic_data(n=50, d=3, seed=5):
+    rng = np.random.default_rng(seed)
+    X = rng.normal(size=(n, d))
+    w = rng.normal(size=d)
+    y = (rng.random(n) < sigmoid(X @ w)).astype(float)
+    return w, X, y
+
+
+def test_nll_single_sample_by_hand():
+    X = np.array([[1.0, 2.0]])
+    w = np.array([0.5, -0.25])          # x.w = 0, so p = 0.5
+    assert np.isclose(logistic_nll(w, X, np.array([1.0])), np.log(2))
+    assert np.isclose(logistic_nll(w, X, np.array([0.0])), np.log(2))
+
+
+def test_nll_equals_week3_cross_entropy():
+    w, X, y = make_logistic_data()
+    assert np.isclose(logistic_nll(w, X, y), logistic_loss(w, X, y))
+
+
+def test_nll_is_scalar_and_positive():
+    w, X, y = make_logistic_data()
+    out = logistic_nll(w, X, y)
+    assert np.ndim(out) == 0
+    assert out > 0
+
+
+def test_nll_does_not_scale_with_n():
+    w, X, y = make_logistic_data(n=40)
+    X2, y2 = np.vstack([X] * 10), np.concatenate([y] * 10)   # same data x10
+    assert np.isclose(logistic_nll(w, X, y), logistic_nll(w, X2, y2))

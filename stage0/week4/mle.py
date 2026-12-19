@@ -2,6 +2,7 @@
 
 Session 2: Bernoulli MLE.
 Session 3: Gaussian MLE.
+Session 4: cross-entropy = negative log-likelihood.
 Function bodies marked TODO are yours to write. Keep everything vectorized
 (no Python loops over samples or over candidate p's).
 """
@@ -101,6 +102,40 @@ def gaussian_mle(x):
     mu_hat = (1 / n) * x.sum()
     var_hat = (1 / n) * ((x - mu_hat) ** 2).sum()
     return mu_hat, var_hat
+
+
+# ---------------------------------------------------------------------------
+# Session 4: cross-entropy = negative log-likelihood
+# ---------------------------------------------------------------------------
+
+def sigmoid(t):
+    """Logistic function 1 / (1 + exp(-t)), elementwise."""
+    return 1.0 / (1.0 + np.exp(-t))
+
+
+def logistic_nll(w, X, y, eps=1e-12):
+    """Negative log-likelihood of logistic regression, divided by n.
+
+    Model: y_i ~ Bernoulli(p_i),  p_i = sigmoid(x_i . w)
+    P(y_i | x_i; w) = p_i**y_i * (1 - p_i)**(1 - y_i)
+
+    Build it from the Bernoulli likelihood above, NOT by copying
+    week3's logistic_loss (the test compares the two).
+
+    Args:
+        w: weights, shape (d,).
+        X: features, shape (n, d).
+        y: labels in {0, 1}, shape (n,).
+        eps: small constant to keep log() away from log(0).
+
+    Returns:
+        float, -(1/n) * log-likelihood.
+    """
+    # TODO: compute p (shape (n,)), then the per-sample log-probability,
+    # then sum / average. Work with sum of logs, never np.prod of probs.
+    p = sigmoid(X @ w).clip(eps, 1 - eps)
+    lp = y * np.log(p) + (1 - y) * np.log(1 - p)
+    return - lp.mean()
 
 
 if __name__ == "__main__":
