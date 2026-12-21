@@ -29,7 +29,7 @@ def add_bias(X):
     The last entry of w then plays the role of b.
     """
     # TODO: one line. Hint: np.hstack or np.column_stack, np.ones.
-    raise NotImplementedError
+    return np.hstack((X, np.ones((X.shape[0], 1))))
 
 
 def normal_equation(X, y):
@@ -42,7 +42,9 @@ def normal_equation(X, y):
     Use np.linalg.solve, NOT np.linalg.inv (think about why).
     """
     # TODO
-    raise NotImplementedError
+    A = X.T @ X
+    b = X.T @ y
+    return np.linalg.solve(A, b)
 
 
 # ---------------------------------------------------------------------------
