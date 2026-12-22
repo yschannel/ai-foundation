@@ -68,7 +68,14 @@ def gradient_descent(loss_fn, grad_fn, w0, lr, n_steps):
                 losses[k] = loss after k updates.
     """
     # TODO: copy w0, record the loss, then repeat: w = w - lr * grad.
-    raise NotImplementedError
+    w = w0.copy()
+    losses = []
+    losses.append(loss_fn(w))
+    for i in range(n_steps):
+        w -= lr * grad_fn(w)
+        losses.append(loss_fn(w))
+    
+    return w, np.array(losses)
 
 
 # ---------------------------------------------------------------------------

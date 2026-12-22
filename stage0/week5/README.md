@@ -19,7 +19,7 @@
 | 次 | 建议日期 | 内容 | 时长 | 状态 / 产出 |
 | --- | --- | --- | --- | --- |
 | 1 | 12-21 | 偏置技巧 `add_bias`；正规方程：令梯度 = 0 推出 XᵀXw = Xᵀy，为什么用 `solve` 不用 `inv` | 1 h | ✅ [笔记](2026-12-21-bias-and-normal-equation.md)，`figures/bias-vs-no-bias.png` |
-| 2 | 12-22 | 梯度下降 `gradient_descent`（线性、逻辑回归共用）；和正规方程对照，画损失曲线 | – | – |
+| 2 | 12-22 | 梯度下降 `gradient_descent`（线性、逻辑回归共用）；和正规方程对照，画损失曲线 | 30 min | ✅ [笔记](2026-12-22-gradient-descent.md)，`figures/linear-gd-vs-normal.png` |
 | 3 | 12-23 | 逻辑回归训练：`predict_proba` / `predict` / `accuracy`；损失曲线 + 决策边界（为什么边界是一条直线） | – | – |
 | 4 | 12-24 | 学习率实验（太小 / 合适 / 震荡但收敛 / 发散）并解释；`grad_check` 嵌入训练；特征尺度的影响 | – | – |
 | 5 | 12-25 | 口述自检 + 一页总结；对照阶段 0 验收清单逐项打勾 | – | – |
