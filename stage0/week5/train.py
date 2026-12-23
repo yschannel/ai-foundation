@@ -85,19 +85,19 @@ def gradient_descent(loss_fn, grad_fn, w0, lr, n_steps):
 def predict_proba(w, X):
     """P(y = 1 | x; w) for every row. Returns (n,)."""
     # TODO: one line.
-    raise NotImplementedError
+    return sigmoid(X @ w)
 
 
 def predict(w, X, threshold=0.5):
     """Hard labels 0.0 / 1.0. Returns (n,) float array."""
     # TODO
-    raise NotImplementedError
+    return (predict_proba(w, X) >= threshold).astype(float)
 
 
 def accuracy(y_pred, y):
     """Fraction of correct predictions, a float in [0, 1]."""
     # TODO
-    raise NotImplementedError
+    return np.mean(y_pred == y)
 
 
 # ---------------------------------------------------------------------------
@@ -110,4 +110,4 @@ def grad_check(loss_fn, grad_fn, w):
     Reuse week 3's numerical_grad and rel_error. Returns a float.
     """
     # TODO: one or two lines.
-    raise NotImplementedError
+    return rel_error(grad_fn(w), numerical_grad(loss_fn, w))

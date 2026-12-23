@@ -8,7 +8,7 @@ I'm a sophomore software engineering student. This repo is my learning record: n
 
 | Stage | When | Content | Milestone | Status |
 | --- | --- | --- | --- | --- |
-| 0 · Foundations | now – end of semester | NumPy, vectorization, gradients, probability & MLE | Linear & logistic regression from scratch in NumPy, with gradient checks | 🟡 in progress |
+| 0 · Foundations | 2026-11 – 2026-12 | NumPy, vectorization, gradients, probability & MLE | Linear & logistic regression from scratch in NumPy, with gradient checks | ✅ |
 | 1 · Neural nets by hand | winter break | Karpathy's *Neural Networks: Zero to Hero*, d2l.ai | A micrograd-level autograd engine training a small MLP | ⚪ |
 | 2 · Transformer & PyTorch | next semester | *Attention Is All You Need*, PyTorch basics | A decoder-only Transformer trained on a small corpus | ⚪ |
 | 3 · CS336 | summer | Tokenization → architecture → systems → scaling → data → post-training | CS336 assignments | ⚪ |
@@ -24,8 +24,8 @@ Full plan (Chinese): [`path.md`](path.md) · Stage 0 detailed route: [`stage0/�
 | [2](stage0/week2/) | Vectorized programming: softmax, cross-entropy, distance matrix, loop vs vectorized timing | 11-28 – 12-03 | ✅ |
 | [3](stage0/week3/) | Gradients and vectorized derivatives: MSE and logistic regression gradients by hand, `numerical_grad`, gradient check with relative error | 12-07 – 12-10 | ✅ |
 | [4](stage0/week4/) | Probability and maximum likelihood: Bernoulli and Gaussian MLE, why minimizing cross-entropy = maximum likelihood (and MSE = Gaussian MLE) | 12-12 – 12-19 | ✅ |
-| [5](stage0/week5/) | Linear & logistic regression from scratch: normal equation, gradient descent, decision boundary, learning-rate experiments, gradient checks in training | 12-21 – 12-25 (planned) | 🟡 in progress (2/5) |
-| 6 | Review and buffer (the buffer was used up by earlier slips); stage 0 wrap-up | 12-25 – | ⚪ |
+| [5](stage0/week5/) | Linear & logistic regression from scratch: normal equation, gradient descent, decision boundary, learning-rate experiments, gradient checks in training | 12-21 – 12-23 | ✅ |
+| 6 | Review and buffer (the buffer was used up by earlier slips); stage 0 wrap-up | – | ✅ wrapped up in week 5 |
 
 Each week folder has a `README.md` with the schedule (including time spent per session), plus dated study notes `YYYY-MM-DD-<topic>.md`, code and tests.
 
